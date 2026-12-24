@@ -1,9 +1,6 @@
-# Puts a release on PyPI through its "trusted publisher" setting, so no password is stored here.
+# Puts the app on PyPI through its "trusted publisher" setting, so no password is stored here.
 name: PyPI
-on:
-  release:
-    types: [published]
-  workflow_dispatch:
+on: workflow_dispatch  # by hand only, until the project is on PyPI
 jobs:
   build:
     runs-on: ubuntu-latest
