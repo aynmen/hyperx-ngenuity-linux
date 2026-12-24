@@ -1,0 +1,6 @@
+# The original Windows program belongs to HP and must never be uploaded.
+/original/
+/extracted/
+/packaging/downloads/
+*.so
+__pycache__/
