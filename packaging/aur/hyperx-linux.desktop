@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=HyperX NGENUITY Linux
+Comment=Control HyperX headsets, mice, keyboards and monitors
+Exec=hyperx-ngenuity-linux
+Icon=hyperx-linux
+Terminal=false
+Categories=Settings;HardwareSettings;
+StartupWMClass=hyperx-linux

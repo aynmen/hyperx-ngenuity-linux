@@ -1,0 +1,39 @@
+# Maintainer: aynmen <63503816+aynmen@users.noreply.github.com>
+pkgname=hyperx-ngenuity-linux
+pkgver=1.0.1
+pkgrel=1
+pkgdesc="Unofficial HyperX NGENUITY: control HyperX headsets, monitors, mice, keyboards and microphones"
+arch=('x86_64')
+url="https://github.com/aynmen/hyperx-ngenuity-linux"
+license=('MIT')
+depends=('glibc' 'hicolor-icon-theme' 'libpulse' 'pipewire' 'pipewire-audio' 'pipewire-pulse' 'pyside6' 'python' 'qt6-svg' 'wireplumber')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname-$pkgver/app"
+  gcc $CPPFLAGS $CFLAGS $LDFLAGS -shared -fPIC -o limiter.so limiter.c -lm
+  PYTHONDONTWRITEBYTECODE=1 python -c 'import setup; print(setup.rules(), end="")' > ../device.rules
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  PYTHONDONTWRITEBYTECODE=1 python tests/test_devices.py
+  PYTHONDONTWRITEBYTECODE=1 python tests/test_robust.py
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  local lib="/usr/lib/$pkgname"
+  install -Dm644 -t "$pkgdir$lib" app/{audio,desktop,devices,drawer,hid,i18n,main,monitor,pages,store,widgets}.py
+  install -Dm755 -t "$pkgdir$lib" app/limiter.so
+  install -Dm644 -t "$pkgdir$lib/assets" app/assets/*
+  install -Dm644 -t "$pkgdir$lib/locales" app/locales/*.json
+  python -m compileall -q -s "$pkgdir" "$pkgdir$lib"
+  install -Dm644 app/assets/icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/hyperx-linux.svg"
+  install -Dm644 device.rules "$pkgdir/usr/lib/udev/rules.d/70-hyperx-linux.rules"
+  echo i2c-dev | install -Dm644 /dev/stdin "$pkgdir/usr/lib/modules-load.d/hyperx-linux.conf"
+  printf '#!/bin/sh\nexec /usr/bin/python3 %s/main.py "$@"\n' "$lib" | install -Dm755 /dev/stdin "$pkgdir/usr/bin/$pkgname"
+  install -Dm644 packaging/aur/hyperx-linux.desktop -t "$pkgdir/usr/share/applications"
+  install -Dm644 LICENSE packaging/licenses/HyperHeadset-MIT.txt -t "$pkgdir/usr/share/licenses/$pkgname"
+}

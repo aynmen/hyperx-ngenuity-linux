@@ -6,7 +6,7 @@ mice, keyboards, microphones and mouse pads.
 
 ### [⬇ Download](https://github.com/aynmen/hyperx-ngenuity-linux/releases/latest)
 
-![Headset page with battery, volume, spatial sound and equalizer](docs/headset.png)
+![Headset page with battery, volume, spatial sound and equalizer](https://raw.githubusercontent.com/aynmen/hyperx-ngenuity-linux/main/docs/headset.png)
 
 > Unofficial. Not made, supported or endorsed by HP or HyperX. HyperX and NGENUITY are their
 > trademarks.
@@ -35,8 +35,8 @@ What appears depends on what your headset can do.
 - FPS counter and crosshair
 - Response time, FreeSync and input source
 
-![Monitor picture settings](docs/monitor-picture.png)
-![Monitor gaming tools with FPS counter and crosshair](docs/monitor-gaming.png)
+![Monitor picture settings](https://raw.githubusercontent.com/aynmen/hyperx-ngenuity-linux/main/docs/monitor-picture.png)
+![Monitor gaming tools with FPS counter and crosshair](https://raw.githubusercontent.com/aynmen/hyperx-ngenuity-linux/main/docs/monitor-gaming.png)
 
 ## Also
 
@@ -48,7 +48,7 @@ What appears depends on what your headset can do.
 
 ## Install
 
-![Setup window](docs/setup.png)
+![Setup window](https://raw.githubusercontent.com/aynmen/hyperx-ngenuity-linux/main/docs/setup.png)
 
 1. Download `HyperX-NGENUITY-Linux.tar.gz` from the
    [latest release](https://github.com/aynmen/hyperx-ngenuity-linux/releases/latest).
@@ -89,7 +89,7 @@ Not included: firmware updates, key remapping, macros, a color for each key, RAM
 - Run from source: install PySide6, then run `gcc -O2 -shared -fPIC -o limiter.so limiter.c -lm`
   in `app/` and start `python3 app/main.py`
 - Tests: `python3 tests/test_devices.py` and `python3 tests/test_robust.py`
-- Setup file: see [packaging](packaging/README.md)
+- Setup file: see [packaging](https://github.com/aynmen/hyperx-ngenuity-linux/blob/main/packaging/README.md)
 - Translations: `app/locales/`
 
 The device drawings are original. No HyperX pictures or program files are included.
@@ -100,6 +100,6 @@ The device drawings are original. No HyperX pictures or program files are includ
   [HyperHeadset](https://github.com/LennardKittner/HyperHeadset) (MIT, © 2023 Lennard Kittner).
 - Spatial sound uses the KEMAR measurements by Bill Gardner and Keith Martin, MIT Media Lab.
 - The setup file contains Python, Qt and PySide6; see
-  [their licenses](packaging/licenses/README.txt).
+  [their licenses](https://github.com/aynmen/hyperx-ngenuity-linux/blob/main/packaging/licenses/README.txt).
 
-The app's own code is under the [MIT license](LICENSE).
+The app's own code is under the [MIT license](https://github.com/aynmen/hyperx-ngenuity-linux/blob/main/LICENSE).

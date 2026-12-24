@@ -1,0 +1,5 @@
+include app/limiter.c
+recursive-include app/assets *
+recursive-include app/locales *.json
+recursive-include tests *.py
+global-exclude *.so

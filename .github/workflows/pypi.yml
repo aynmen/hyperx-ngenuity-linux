@@ -1,0 +1,33 @@
+# Puts a release on PyPI through its "trusted publisher" setting, so no password is stored here.
+name: PyPI
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: quay.io/pypa/manylinux_2_28_x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          /opt/python/cp312-cp312/bin/python -m pip install build
+          /opt/python/cp312-cp312/bin/python -m build
+        env:
+          WHEEL_PLATFORM: manylinux_2_28_x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

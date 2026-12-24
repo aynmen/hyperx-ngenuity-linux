@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyperx-ngenuity-linux"
+version = "1.0.1"
+description = "Unofficial HyperX NGENUITY for Linux: control HyperX headsets, monitors, mice, keyboards and microphones"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "packaging/licenses/HyperHeadset-MIT.txt"]
+authors = [{ name = "aynmen" }]
+requires-python = ">=3.10"
+dependencies = ["PySide6-Essentials>=6.8"]
+keywords = ["hyperx", "ngenuity", "headset", "monitor", "equalizer", "pipewire"]
+classifiers = ["Operating System :: POSIX :: Linux", "Environment :: X11 Applications :: Qt",
+  "Programming Language :: Python :: 3", "Topic :: Multimedia :: Sound/Audio"]
+
+[project.urls]
+Homepage = "https://github.com/aynmen/hyperx-ngenuity-linux"
+Issues = "https://github.com/aynmen/hyperx-ngenuity-linux/issues"
+
+[project.gui-scripts]
+hyperx-ngenuity-linux = "hyperx_ngenuity_linux.cli:main"
+
+[tool.setuptools]
+packages = ["hyperx_ngenuity_linux"]
+package-dir = { hyperx_ngenuity_linux = "app" }
+
+[tool.setuptools.package-data]
+hyperx_ngenuity_linux = ["assets/*", "locales/*.json", "limiter.c"]
